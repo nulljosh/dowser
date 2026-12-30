@@ -159,6 +159,7 @@ static const char *const AR_PINA[] = {
     "Pina: Take my staff. It walked me up that mesa twice. Space swings it.",
     "Pina: East through the canyon, up through the caves, across the salt.", 0};
 static const char *const AR_PINA2[] = {"Pina: Go on. We'll keep a cup out for you.", 0};
+static const char *const AR_WAIT[] = {"Pina: Wren! Not empty-handed. Come and talk to me first.", 0};
 static const char *const AR_TICO[] = {
     "Tico: Mom's packing the cart. We leave for the coast if the water doesn't come.",
     "Tico: Grandpa says the salt gate's key fell in the cholla caves. Way up high.", 0};
@@ -297,7 +298,10 @@ static void ar_hurt(int from_x) {   /* one heart, a knock away from from_x, a mo
 }
 
 static void ar_enter(int room, int x) {   /* walk into the next room at its edge, at the same height */
-    ar.room = room; ar.x = x; ar.spawn_x = ar.x; ar.spawn_y = ar.y;
+    ar.room = room; ar.x = x;
+    /* a jump can carry her in above the mouth of a cave, inside its wall: bring her down to the opening */
+    while (ar_hits(ar_fl(ar.x), ar_fl(ar.y)) && ar.y < AR_H * AR_T * AR_FP) { ar.y = (ar_fl(ar.y) + 1) * AR_FP; ar.vy = 0; }
+    ar.spawn_x = ar.x; ar.spawn_y = ar.y;
     ar_say_num("room", room);
     if (room == AR_ROOMS - 1 && !ar.king_awake) ar_open(AR_KING, 3);
 }
@@ -347,6 +351,7 @@ static void ar_mobs_step(void) {
             if (m->t % 140 == 0) m->vy = -70;
             int st = ar_move(ar.room, &m->x, &m->y, m->hurt ? -dir * 16 : dir * 10, m->vy, 2, 2, 28, 30);
             if (st & 2) m->vy = 0;
+            if (m->x < 0) m->x = 0;   /* his room is open to the west: knocked out of it he would fall for good */
         }
         int bx, by, bw, bh; ar_mob_box(m, &bx, &by, &bw, &bh);
         int hostile = m->kind == AR_SCORP || m->kind == AR_BAT || (m->kind == AR_KING_K && ar.king_awake);
@@ -402,6 +407,9 @@ static void ar_key(int k) {
     else if (k == ' ' && ar.staff && !ar.swing) { ar.swing = 16; ar.swings++; }
 }
 
+/* The host saw the walk key come up. Hosts that only see presses never call this and the walk runs out by itself. */
+__attribute__((unused)) static void ar_release(void) { ar.walk_t = 0; }
+
 static void ar_step(void) {
     if (ar.talk || ar.beaten) return;
     ar.steps++;
@@ -420,7 +428,9 @@ static void ar_step(void) {
     if (!ar.gate && ar.key && ar.room == 3 && ar_tile(3, (ar_fl(ar.x) + AR_PX + AR_PW + 1) / AR_T, (ar_fl(ar.y) + 8) / AR_T) == '|') { ar.gate = 1; AR_SAY("mirage: gate open\n"); }
     if (ar_box(ar.room, ar_fl(ar.x) + AR_PX, ar_fl(ar.y) + AR_PY, AR_PW, AR_PH) == 2) ar_hurt(ar_fl(ar.x) + 8 + (ar.face > 0 ? 8 : -8));
     int cx = ar_fl(ar.x) + 8;
-    if (cx >= AR_W * AR_T && ar.room < AR_ROOMS - 1) ar_enter(ar.room + 1, (-8 + 1) * AR_FP);
+    if (cx >= AR_W * AR_T && ar.room == 0 && !ar.staff) {   /* nobody can beat the Dust King without the staff, so nobody walks there without it */
+        ar.x = (AR_W * AR_T - 24) * AR_FP; ar.face = -1; ar_open(AR_WAIT, 0);
+    } else if (cx >= AR_W * AR_T && ar.room < AR_ROOMS - 1) ar_enter(ar.room + 1, (-8 + 1) * AR_FP);
     else if (cx < 0 && ar.room > 0) ar_enter(ar.room - 1, (AR_W * AR_T - 9) * AR_FP);
     if (ar_fl(ar.y) > AR_H * AR_T + 16) {   /* fell out of the bottom: a heart, back to where the room began */
         AR_SAY("mirage: fell\n");

@@ -24,6 +24,6 @@ Duke's winning run becomes Joshua Tree's `mirage-route.txt`. The host check play
 
 ## The web build
 
-`build.sh` compiles the same two files and Joshua Tree's text renderer with clang for wasm32. Joshua Tree's syscall header gained a third branch, so the game's one call out (writing its state line) becomes a page import. The game exports start, key and tick functions. The page owns the loop at 100 ticks a second and copies the picture, 960 by 562 on a computer and smaller on a phone, to a canvas. Until someone presses Play the page feeds it Duke's run. The game's one call out also tells the page what just happened, and that is where the sound and the finish time come from. The module is 63 KB.
+`build.sh` compiles the same two files and Joshua Tree's text renderer with clang for wasm32. Joshua Tree's syscall header gained a third branch, so the game's one call out (writing its state line) becomes a page import. The game exports start, key and tick functions. The page owns the loop at 100 ticks a second and copies the picture, 960 by 562 on a computer and smaller on a phone, to a canvas. Until someone presses Play the page feeds it Duke's run. The game's one call out also tells the page what just happened, and that is where the sound and the finish time come from. The module is about 62 KB.
 
 MIT License. Copyright 2026 Joshua Trommel.

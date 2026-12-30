@@ -3,8 +3,10 @@
 
 - the route in tools/checks/mirage-route.txt (a walk-through a person could type: talk to Pina, climb for the key, open the gate, beat the
   Dust King) is played from a fresh world and must end in "mirage: beaten" with every story beat on the way;
-- without the staff a swing does nothing;
-- walking into the first canyon pit without jumping costs a heart and puts Wren back where the room began.
+- without the staff a swing does nothing and Pina stops Wren from leaving town;
+- walking into the canyon's first pit falls;
+- jumping into the caves never sticks Wren in the wall;
+- the Dust King cannot be knocked out of his room.
 
 `serve` runs the harness on stdin for Surf (games/mirage): "k CODE" presses a key (user/jtsys.h codes), "t N" runs N
 steps and prints the state and mobs lines, "q" prints them now. Event lines ("mirage: got key") come as they happen.
@@ -32,6 +34,14 @@ int main(void) {
         int v = 0;
         if (sscanf(line, "k %d", &v) == 1) ar_key(v);
         else if (sscanf(line, "t %d", &v) == 1) { while (v-- > 0) ar_step(); show(); }
+        else if (line[0] == 'g') {   /* g ROOM X Y: stand Wren there, staff in hand, nobody talking */
+            int r, x, y;
+            if (sscanf(line, "g %d %d %d", &r, &x, &y) == 3) { ar.talk = 0; ar.staff = 1; ar.room = r; ar.x = x * AR_FP; ar.y = y * AR_FP; ar.vx = ar.vy = ar.walk_t = 0; }
+        }
+        else if (line[0] == 'K') {   /* K X: the Dust King awake, standing at pixel X */
+            int x;
+            if (sscanf(line, "K %d", &x) == 1) for (int i = 0; i < ar.nmob; i++) if (ar.mob[i].kind == AR_KING_K) { ar.mob[i].x = x * AR_FP; ar.king_awake = 1; }
+        }
         else if (line[0] == 'q') show();
         fflush(stdout);
     }
@@ -81,13 +91,24 @@ def main():
     if sys.argv[1:] == ["serve"]:
         os.execv(exe, [exe])
     fails = []
-    # the intro has two lines; then a swing with no staff, and a walk east with no jumping into the canyon's first pit
-    out = play(exe, ["k 32", "k 32", "k 32", "t 30", "q"] + ["k 100", "t 5"] * 140)
+    # with no staff a swing does nothing and the road east is closed: Pina calls her back
+    out = play(exe, ["k 32"] * 3 + ["t 30", "q"] + ["k 100", "t 5"] * 140)
     if "hit" in out or "staff 1" in out: fails.append("a swing without the staff hit something")
-    if "mirage: room 1" not in out or "mirage: fell" not in out: fails.append("walking east never reached the canyon and fell in its pit")
-    after = out.split("mirage: fell", 1)[-1].splitlines()   # the first fall (the walk goes on into the pit again)
-    st = next((l.split() for l in after if l.startswith("mirage: at ")), [])
-    if not st or st[2] != "1" or int(st[3]) > 12 or st[6] != "4": fails.append("after the fall Wren should be at the canyon's west edge with four hearts: " + " ".join(st))
+    if "mirage: room 1" in out: fails.append("Wren left town without the staff")
+    # a walk east with no jumping, into the canyon's first pit
+    out = play(exe, ["g 1 -7 288"] + ["k 100", "t 5"] * 60)
+    if "mirage: fell" not in out: fails.append("walking east never fell in the canyon's pit")
+    # jumping into the caves: from anywhere near the canyon's edge she must come in through the mouth and keep walking, never stick in its wall
+    for x in range(560, 632, 3):
+        out = play(exe, ["g 1 %d 288" % x, "t 1", "k 100", "k 119"] + ["k 100", "t 5"] * 40)
+        at = [l.split() for l in out.splitlines() if l.startswith("mirage: at ")][-1]
+        if at[2] != "2" or int(at[3]) < 30: fails.append("jumping into the caves from x %d stuck: %s" % (x, " ".join(at)))
+    # knocked toward the open west edge of his room, the Dust King stays in it (out of it the game could not be won)
+    out = play(exe, ["g 4 70 288", "K -2", "k 97", "t 1"] + ["k 32", "t 20"] * 6)
+    mobs = [l.split() for l in out.splitlines() if l.startswith("mirage: mobs")][-1]
+    if "D" in mobs:
+        x, y = int(mobs[mobs.index("D") + 1]), int(mobs[mobs.index("D") + 2])
+        if x < 0 or y > 320: fails.append("the Dust King left his room: at %d,%d" % (x, y))
     out = play(exe, route_lines(route_ticks()))
     if not out.strip(): fails.append("the route is empty")
     if "--final" in sys.argv:   # ring3-mirage-check.py compares the OS's last state line with this one

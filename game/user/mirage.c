@@ -436,6 +436,7 @@ MIRAGE_EXPORT("mirage_resize") void mirage_resize(int w, int h) {   /* a new pic
 }
 MIRAGE_EXPORT("mirage_touch") void mirage_touch(void) { touch = 1; draw(); }   /* a touch screen: no keyboard hints */
 MIRAGE_EXPORT("mirage_key") void mirage_key(int k, unsigned t) { press(k, t); }
+MIRAGE_EXPORT("mirage_release") void mirage_release(void) { ar_release(); }   /* the walk key came up */
 MIRAGE_EXPORT("mirage_tick") int mirage_tick(unsigned t) { return clock(t); }
 #else
 __attribute__((section(".text.start"), used))

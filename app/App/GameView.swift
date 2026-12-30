@@ -71,11 +71,12 @@ struct GameView: View {
         .focusEffectDisabled()
         .focused($focused)
         .onAppear { focused = true }
-        .onKeyPress(phases: [.down, .repeat]) { press in
+        .onKeyPress(phases: [.down, .repeat, .up]) { press in
             guard let code = code(for: press) else { return .ignored }
-            game.press(code)
+            if press.phase == .down { game.down(code) } else if press.phase == .up { game.up(code) }
             return .handled
         }
+        .onChange(of: focused) { _, now in if !now { game.releaseAll() } }
         .accessibilityLabel("Dowser")
         .accessibilityHint("A and D walk, W jumps, space swings, S talks")
     }
@@ -139,12 +140,12 @@ private struct DPad: View {
     private let arm: CGFloat = 50
     var body: some View {
         VStack(spacing: 0) {
-            Arrow(symbol: "arrowtriangle.up.fill", code: Key.letter("w"), game: game, repeats: false)
+            Arrow(symbol: "arrowtriangle.up.fill", code: Key.letter("w"), game: game)
             HStack(spacing: arm) {
-                Arrow(symbol: "arrowtriangle.left.fill", code: Key.letter("a"), game: game, repeats: true)
-                Arrow(symbol: "arrowtriangle.right.fill", code: Key.letter("d"), game: game, repeats: true)
+                Arrow(symbol: "arrowtriangle.left.fill", code: Key.letter("a"), game: game)
+                Arrow(symbol: "arrowtriangle.right.fill", code: Key.letter("d"), game: game)
             }
-            Arrow(symbol: "arrowtriangle.down.fill", code: Key.letter("s"), game: game, repeats: false)
+            Arrow(symbol: "arrowtriangle.down.fill", code: Key.letter("s"), game: game)
         }
         .frame(width: arm * 3 + 12, height: arm * 3 + 12)
         .controlGlass(Circle())
@@ -154,8 +155,6 @@ private struct DPad: View {
 private struct Arrow: View {
     let symbol: String, code: Int32
     @ObservedObject var game: Game
-    let repeats: Bool
-    @State private var timer: Timer?
     @State private var down = false
     var body: some View {
         Image(systemName: symbol)
@@ -164,13 +163,8 @@ private struct Arrow: View {
             .frame(width: 50, height: 50)
             .contentShape(Rectangle())
             .gesture(DragGesture(minimumDistance: 0)
-                .onChanged { _ in
-                    guard !down else { return }
-                    down = true
-                    game.press(code)
-                    if repeats { timer = Timer.scheduledTimer(withTimeInterval: 0.08, repeats: true) { _ in Task { @MainActor in game.press(code) } } }
-                }
-                .onEnded { _ in down = false; timer?.invalidate(); timer = nil })
+                .onChanged { _ in if !down { down = true; game.down(code) } }
+                .onEnded { _ in down = false; game.up(code) })
             .accessibilityLabel(symbol.contains("left") ? "Left" : symbol.contains("right") ? "Right" : symbol.contains("up") ? "Jump" : "Talk")
             .accessibilityAddTraits(.isButton)
     }
@@ -190,8 +184,8 @@ private struct RoundButton: View {
             .controlGlass(Circle(), tint: accent ? terra : nil)
             .scaleEffect(down ? 0.92 : 1)
             .gesture(DragGesture(minimumDistance: 0)
-                .onChanged { _ in if !down { down = true; game.press(code) } }
-                .onEnded { _ in down = false })
+                .onChanged { _ in if !down { down = true; game.down(code) } }
+                .onEnded { _ in down = false; game.up(code) })
             .accessibilityLabel(label)
             .accessibilityAddTraits(.isButton)
     }

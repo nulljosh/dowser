@@ -40,10 +40,11 @@
   .btn.quiet { background: #faf8f4; color: #1c1c1e; }
   .btn.quiet:hover { background: #fff; }
 
-  .game { position: relative; border-radius: var(--r-md); overflow: hidden; background: var(--night); outline: none; }
+  .stage { position: relative; scroll-margin: 8px; }
+  .game { position: relative; margin: 0 auto; border-radius: var(--r-md); overflow: hidden; background: var(--night); outline: none; }
   .game:focus-visible { outline: 3px solid var(--terra); outline-offset: 3px; }
   .game canvas { display: block; width: 100%; height: auto; image-rendering: pixelated; cursor: pointer; }
-  .game .start { position: absolute; left: 50%; top: 18%; transform: translateX(-50%); white-space: nowrap; }
+  .game .start { position: absolute; right: 12px; bottom: 12px; white-space: nowrap; }
   .live .start { display: none; }
   .under { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; margin-top: 16px; font-size: 15px; text-align: left; min-height: 44px; }
   .under .say { margin-left: auto; }
@@ -60,15 +61,21 @@
   .pad .ab .a { background: var(--terra); transform: translateY(-16px); } .ab .b { transform: translateY(16px); }
   @media (hover: none) and (pointer: coarse) { .pad { display: flex; } .keys { display: none; } .under .say { margin-left: 0; } }
 
+  /* a phone on its side: the game takes the height, the buttons sit over its lower corners */
+  @media (hover: none) and (pointer: coarse) and (orientation: landscape) and (max-height: 500px) {
+    .pad { position: absolute; left: 0; right: 0; bottom: 8px; margin: 0; opacity: .82; pointer-events: none; } .pad button { pointer-events: auto; }
+    .game .start { bottom: auto; top: 44px; }
+  }
+
   /* the walk: one band a room, in that room's own sky, standing on that room's own picture */
   .room { padding-top: clamp(56px, 8vw, 104px); }
   .room h2, .plain h2, .dig h2 { font-size: clamp(32px, 5vw, 56px); line-height: 1.05; letter-spacing: -.03em; font-weight: 800; }
   .room p { font-size: clamp(17px, 1.9vw, 20px); max-width: 32em; margin-top: 16px; }
-  .room img { display: block; width: 100%; height: clamp(260px, 38vw, 620px); object-fit: cover; object-position: var(--at, 50%) 100%; image-rendering: pixelated; margin-top: 32px; }
+  .room img { display: block; width: 100%; height: max(260px, 38vw); object-fit: cover; object-position: var(--at, 50%) 100%; image-rendering: pixelated; margin-top: 32px; }
   .town { background: #74bdeb; --at: 24%; } .canyon { background: #86c7ee; --at: 36%; }
   .caves { background: #171c28; color: #faf8f4; --at: 78%; } .salt { background: #98cff3; --at: 2%; }
   .mesa { background: #3f69ae; color: #fff; --at: 32%; }
-  .mesa img { height: clamp(320px, 50vw, 800px); margin-top: 0; }
+  .mesa img { height: max(320px, 50vw); margin-top: 0; }
 
   .plain { background: var(--paper); color: var(--ink); padding: clamp(64px, 9vw, 112px) 0; }
   .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px 48px; margin: 40px 0 72px; }
@@ -98,13 +105,15 @@
     <h1>The spring is real. Go and get it.</h1>
     <p class="sub">A small desert platformer about a girl, a borrowed walking stick and a town that is out of water.</p>
     <div class="btns"><button class="btn" id="play">Play it here</button><a class="btn quiet" href="#walk">See the walk</a></div>
+    <div class="stage" id="stage">
     <div class="game" id="game" tabindex="0" role="application" aria-label="Dowser. Press Play, then A and D walk, W jumps, Space swings, S talks.">
       <canvas id="screen" width="960" height="562"></canvas>
       <button class="btn start" id="start">Take over</button>
     </div>
-    <div class="pad" aria-hidden="true">
-      <div class="dpad"><button tabindex="-1" class="u" data-key="119">&#9650;</button><button tabindex="-1" class="l" data-key="97">&#9664;</button><span class="c"></span><button tabindex="-1" class="r" data-key="100">&#9654;</button><button tabindex="-1" class="d" data-key="115" aria-label="Talk">&#9660;</button></div>
+    <div class="pad">
+      <div class="dpad"><button tabindex="-1" class="u" data-key="119" aria-label="Jump">&#9650;</button><button tabindex="-1" class="l" data-key="97" aria-label="Left">&#9664;</button><span class="c"></span><button tabindex="-1" class="r" data-key="100" aria-label="Right">&#9654;</button><button tabindex="-1" class="d" data-key="115" aria-label="Talk">&#9660;</button></div>
       <div class="ab"><button tabindex="-1" class="b" data-key="32">Swing</button><button tabindex="-1" class="a" data-key="119">Jump</button></div>
+    </div>
     </div>
     <div class="under"><span class="keys"><kbd>A</kbd> <kbd>D</kbd> walk</span><span class="keys"><kbd>W</kbd> jump</span><span class="keys"><kbd>Space</kbd> swing</span><span class="keys"><kbd>S</kbd> talk</span><button class="snd" id="snd" aria-pressed="true">Sound on</button><span class="say" id="say" role="status"></span></div>
   </div>
@@ -123,12 +132,12 @@
     <div class="wrap">
       <h2>Made by hand, in C</h2>
       <div class="cols">
-        <div><h3>Small on purpose</h3><p>The whole game is one 63 KB file. No engine and no image files: every sprite is drawn a letter at a time in the source.</p></div>
+        <div><h3>Small on purpose</h3><p>The whole game is one file of about 62 KB. No engine and no image files: every sprite is drawn a letter at a time in the source.</p></div>
         <div><h3>Written for my own computer</h3><p>I started it as an app for <a href="https://joshuatree.jaybulb.com">Joshua Tree</a>, the operating system I am building from scratch. This page runs the same C.</p></div>
         <div><h3>Duke has beaten it</h3><p>Before you press Play, the game above is being played by Duke, my autopilot for games. His run takes 37 seconds. Yours gets a clock too.</p></div>
       </div>
       <details><summary>How long is it?</summary><p>Five rooms and one story. You can finish it in one sitting, then try to beat your time.</p></details>
-      <details><summary>Does it work on a phone?</summary><p>Yes. The page shows a pad and two buttons under the game.</p></details>
+      <details><summary>Does it work on a phone?</summary><p>Yes. The page shows a pad and two buttons.</p></details>
       <details><summary>Does it save?</summary><p>No. If you close the page you start again in town. Your best time is kept in this browser and goes nowhere else.</p></details>
     </div>
   </section>

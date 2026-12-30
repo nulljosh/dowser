@@ -3,24 +3,35 @@ const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduce
 
 (async () => {
   const canvas = $("screen"), box = $("game"), ctx = canvas.getContext("2d"), dec = new TextDecoder();
-  // a phone gets a picture about its own size, so the words in the game stay readable
+  const touch = matchMedia("(pointer: coarse)").matches;
   // 34 pixels of bar, then whole tiles both ways (20 by 11 at 48, or 18 by 16 on a phone), or the game leaves a black edge
-  const small = box.clientWidth < 700, tile = small ? Math.max(17, Math.floor(box.clientWidth / 18)) : 48;
-  const W = tile * (small ? 18 : 20), H = 34 + tile * (small ? 16 : 11);
-  canvas.width = W; canvas.height = H;
+  // and a phone gets a picture about its own size, so the words in the game stay readable
+  let W, H, img, px;
+  const size = () => {
+    const wide = $("stage").clientWidth, side = touch && innerHeight < 500 && innerWidth > innerHeight, small = wide < 700 && !side;
+    const tile = side ? Math.max(17, Math.floor((innerHeight - 50) / 11)) : small ? Math.max(17, Math.floor(wide / 18)) : 48;
+    const w = tile * (small ? 18 : 20), h = 34 + tile * (small ? 16 : 11);
+    box.style.maxWidth = side ? w + "px" : "";
+    if (w === W && h === H) return false;
+    W = canvas.width = w; H = canvas.height = h; img = ctx.createImageData(W, H); px = new Uint32Array(img.data.buffer);
+    return true;
+  };
+  size();
   let mem, live = false, on = true, state = "", begun = 0;
   const { instance } = await WebAssembly.instantiateStreaming(fetch("dowser.wasm"), {
     jt: { syscall: (n, a, b, c) => { if (n !== 4) return -1; if (live) heard(dec.decode(new Uint8Array(mem.buffer, b, c)).trim()); return c; } }
   });
   const g = instance.exports; mem = g.memory;
-  const fb = g.mirage_start(W, H), img = ctx.createImageData(W, H), px = new Uint32Array(img.data.buffer);
-  if (matchMedia("(pointer: coarse)").matches || small) g.mirage_touch();   // no keyboard hints in the game
+  const fb = g.mirage_start(W, H);
+  if (touch) g.mirage_touch();   // no keyboard hints in the game
   const blit = () => {   // 0x00RRGGBB in, RGBA out
     const src = new Uint32Array(mem.buffer, fb, W * H);
     for (let i = 0; i < src.length; i++) { const v = src[i]; px[i] = 0xff000000 | (v & 0xff) << 16 | (v & 0xff00) | (v >> 16 & 0xff); }
     ctx.putImageData(img, 0, 0);
   };
   blit();
+
+  addEventListener("resize", () => { if (size()) { g.mirage_resize(W, H); blit(); } });   // the phone turned; the game goes on
 
   /* sound: the game prints what happens ("mirage: got key"); each line gets a few square-wave notes */
   let ac;
@@ -62,7 +73,7 @@ const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduce
   } catch {}
   let at = 0, left = 0, seen = true, rest = 0;
   new IntersectionObserver(e => { seen = e.at(-1).isIntersecting; }).observe(box);
-  if (run.length) { g.mirage_key(1, 0); blit(); }   // past the title card
+  if (run.length) { g.mirage_key(1, 0); blit(); } else $("start").textContent = "Play";   // past the title card
   const loop = now => {
     owed = Math.min(owed + (now - prev) / 10, 10); prev = now;
     let drew = false;
@@ -93,11 +104,11 @@ const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduce
       live = true; box.classList.add("live"); state = "";
       try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
       g.mirage_start(W, H); if (!run.length) g.mirage_key(1, vt); begun = vt; blit();
-      if (matchMedia("(pointer: coarse)").matches) $("say").textContent = "Down talks and turns the page.";
+      if (touch) { $("say").textContent = "Down talks and turns the page."; $("stage").scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }); }
     }
     box.focus({ preventScroll: true });
   };
-  $("play").onclick = () => { takeOver(); box.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); };
+  $("play").onclick = () => { takeOver(); if (!touch) box.scrollIntoView({ block: "center", behavior: still ? "auto" : "smooth" }); };
   $("start").onclick = takeOver;
   canvas.addEventListener("pointerdown", e => { if (live) { e.preventDefault(); box.focus({ preventScroll: true }); } });
   canvas.addEventListener("click", takeOver);
@@ -106,26 +117,27 @@ const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduce
   const CODES = { ArrowUp: 256, ArrowDown: 257, Enter: 258, ArrowLeft: 261, ArrowRight: 262 };
   const codeOf = e => CODES[e.key] || (e.key.length === 1 ? e.key.toLowerCase().charCodeAt(0) : 0);
   const WALK = [97, 100, 261, 262];   // A, D, Left, Right
-  const held = new Set();   // keys down now, in the order they were pressed
-  let last = 0;             // when a key was first pressed, so a quick tap never counts twice
-  let rep = 0;              // the key the browser is auto-repeating right now, if any
+  const held = new Set();   // walk keys down now, in the order they were pressed
   box.addEventListener("keydown", e => {
     if (!live && e.target === box && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); takeOver(); return; }
     if (!live) return;
     if (e.metaKey) held.clear();   // a Mac sends no keyup for a key let go while Cmd is down
-    if (!e.repeat) rep = 0;        // a new key went down (even Shift, which is not mapped): the browser stops repeating the old one
     const k = codeOf(e);
     if (!k || e.metaKey || e.ctrlKey || e.altKey) return;
-    e.preventDefault(); held.delete(k); held.add(k); if (!e.repeat) last = performance.now(); rep = e.repeat ? k : 0; press(k);
+    e.preventDefault();
+    if (e.repeat) return;   // one press is one jump and one line of talk; holding a walk key is the timer's job
+    if (WALK.includes(k)) { held.delete(k); held.add(k); }
+    press(k);
   });
-  box.addEventListener("keyup", e => { held.delete(codeOf(e)); rep = 0; });
-  box.addEventListener("blur", () => { held.clear(); rep = 0; });
-  // the browser repeats only the last key held, so pressing jump would stop a held walk: top the walk up here, unless the browser is already repeating it
-  setInterval(() => { const walk = [...held].filter(k => WALK.includes(k)).pop(); if (walk && walk !== rep && performance.now() - last > 150) press(walk); }, 80);
+  const lift = k => { if (held.delete(k) && !held.size) g.mirage_release(); };   // no walk key down: stop now, do not slide
+  box.addEventListener("keyup", e => lift(codeOf(e)));
+  box.addEventListener("blur", () => [...held].forEach(lift));
+  // keeps a held walk going through a jump or a swing: a press lasts 120 ms or more
+  setInterval(() => { const walk = [...held].pop(); if (walk) press(walk); }, 50);
   // the touch pad: a held button repeats like a held key
   document.querySelectorAll(".pad button").forEach(b => {
     let t = 0;
-    const k = +b.dataset.key, stop = () => { clearInterval(t); t = 0; };
+    const k = +b.dataset.key, stop = () => { if (t) g.mirage_release(); clearInterval(t); t = 0; };
     b.addEventListener("pointerdown", e => { e.preventDefault(); if (!live) { takeOver(); return; } press(k); if (k === 97 || k === 100) { stop(); t = setInterval(() => press(k), 80); } });
     ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
   });

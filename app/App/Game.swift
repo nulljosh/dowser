@@ -33,12 +33,31 @@ final class Game: ObservableObject {
         render()
     }
 
+    /// Walk keys held now, newest last.
+    private var held: [Int32] = []
+    private var topped: UInt32 = 0
+
     func press(_ code: Int32) {
         mirage_key(code, tick)
         render()
     }
 
+    /// A key or button went down. A walk is remembered, and `advance` keeps it going until it comes up.
+    func down(_ code: Int32) {
+        if Key.walks.contains(code) { held.removeAll { $0 == code }; held.append(code) }
+        press(code)
+    }
+
+    func up(_ code: Int32) {
+        guard held.contains(code) else { return }
+        held.removeAll { $0 == code }
+        if held.isEmpty { mirage_release() }
+    }
+
+    func releaseAll() { for code in held { up(code) } }
+
     func advance() {
+        if let code = held.last, tick &- topped >= 5 { topped = tick; mirage_key(code, tick) }   // a press lasts 12 ticks or more
         if mirage_tick(tick) != 0 { render() }
     }
 
@@ -56,5 +75,6 @@ final class Game: ObservableObject {
 /// Key codes from game/user/jtsys.h.
 enum Key {
     static let up: Int32 = 256, down: Int32 = 257, enter: Int32 = 258, left: Int32 = 261, right: Int32 = 262
+    static let walks: Set<Int32> = [left, right, letter("a"), letter("d")]
     static func letter(_ c: Character) -> Int32 { Int32(c.asciiValue ?? 0) }
 }
