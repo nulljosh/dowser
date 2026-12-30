@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mirage: a small desert platformer</title>
+<title>Dowser: a small desert platformer</title>
 <meta name="description" content="The spring has gone quiet and the town is out of water. Take the staff, cross the desert, find it. A small pixel art platformer you can play right here.">
 <meta name="theme-color" content="#74bdeb">
-<link rel="canonical" href="https://mirage.jaybulb.com/">
-<meta property="og:title" content="Mirage">
+<link rel="canonical" href="https://dowser.jaybulb.com/">
+<meta property="og:title" content="Dowser">
 <meta property="og:description" content="The spring is real. Go and get it.">
-<meta property="og:image" content="https://mirage.jaybulb.com/og.png">
-<meta property="og:url" content="https://mirage.jaybulb.com/">
+<meta property="og:image" content="https://dowser.jaybulb.com/og.png">
+<meta property="og:url" content="https://dowser.jaybulb.com/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -93,17 +93,17 @@
 </head>
 <body>
 <header class="hero">
-  <div class="wrap top"><img src="icon.svg" alt=""><b>Mirage</b><a href="#walk">Story</a><a href="#made">Making it</a><a href="https://github.com/nulljosh/mirage">GitHub</a></div>
+  <div class="wrap top"><img src="icon.svg" alt=""><b>Dowser</b><a href="#walk">Story</a><a href="#made">Making it</a><a href="https://github.com/nulljosh/dowser">GitHub</a></div>
   <div class="wrap">
     <h1>The spring is real. Go and get it.</h1>
     <p class="sub">A small desert platformer about a girl, a borrowed walking stick and a town that is out of water.</p>
     <div class="btns"><button class="btn" id="play">Play it here</button><a class="btn quiet" href="#walk">See the walk</a></div>
-    <div class="game" id="game" tabindex="0" role="application" aria-label="Mirage. Press Play, then A and D walk, W jumps, Space swings, S talks.">
+    <div class="game" id="game" tabindex="0" role="application" aria-label="Dowser. Press Play, then A and D walk, W jumps, Space swings, S talks.">
       <canvas id="screen" width="960" height="562"></canvas>
       <button class="btn start" id="start">Take over</button>
     </div>
     <div class="pad" aria-hidden="true">
-      <div class="dpad"><button tabindex="-1" class="u" data-key="119">&#9650;</button><button tabindex="-1" class="l" data-key="97">&#9664;</button><span class="c"></span><button tabindex="-1" class="r" data-key="100">&#9654;</button><button tabindex="-1" class="d" data-key="115">Talk</button></div>
+      <div class="dpad"><button tabindex="-1" class="u" data-key="119">&#9650;</button><button tabindex="-1" class="l" data-key="97">&#9664;</button><span class="c"></span><button tabindex="-1" class="r" data-key="100">&#9654;</button><button tabindex="-1" class="d" data-key="115" aria-label="Talk">&#9660;</button></div>
       <div class="ab"><button tabindex="-1" class="b" data-key="32">Swing</button><button tabindex="-1" class="a" data-key="119">Jump</button></div>
     </div>
     <div class="under"><span class="keys"><kbd>A</kbd> <kbd>D</kbd> walk</span><span class="keys"><kbd>W</kbd> jump</span><span class="keys"><kbd>Space</kbd> swing</span><span class="keys"><kbd>S</kbd> talk</span><button class="snd" id="snd" aria-pressed="true">Sound on</button><span class="say" id="say" role="status"></span></div>
@@ -123,7 +123,7 @@
     <div class="wrap">
       <h2>Made by hand, in C</h2>
       <div class="cols">
-        <div><h3>Small on purpose</h3><p>The whole game is one 62 KB file. No engine and no image files: every sprite is drawn a letter at a time in the source.</p></div>
+        <div><h3>Small on purpose</h3><p>The whole game is one 63 KB file. No engine and no image files: every sprite is drawn a letter at a time in the source.</p></div>
         <div><h3>Written for my own computer</h3><p>I started it as an app for <a href="https://joshuatree.jaybulb.com">Joshua Tree</a>, the operating system I am building from scratch. This page runs the same C.</p></div>
         <div><h3>Duke has beaten it</h3><p>Before you press Play, the game above is being played by Duke, my autopilot for games. His run takes 37 seconds. Yours gets a clock too.</p></div>
       </div>
@@ -138,7 +138,7 @@
     <canvas id="dig" tabindex="0" role="application" aria-label="Find the water: left and right walk, Enter digs"></canvas>
   </section>
 </main>
-<footer><div class="wrap"><span>Made by <a href="https://jaybulb.com">Joshua Trommel</a></span><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><a href="https://github.com/nulljosh/mirage">GitHub</a><a href="/privacy">Privacy</a></div></footer>
+<footer><div class="wrap"><span>Made by <a href="https://jaybulb.com">Joshua Trommel</a></span><a href="https://joshuatree.jaybulb.com">Joshua Tree</a><a href="https://github.com/nulljosh/dowser">GitHub</a><a href="/privacy">Privacy</a></div></footer>
 
 <script type="module" src="game.js"></script>
 <script type="module" src="dig.js"></script>

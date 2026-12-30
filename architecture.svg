@@ -18,7 +18,7 @@
     <text x="440" y="78" font-size="12" fill="#75726e">world, rules, story, state lines</text>
     <text x="135" y="176" font-size="14" font-weight="600">PC build, ring 3</text><text x="135" y="194" font-size="12" fill="#75726e">mirage.c + libjt</text>
     <text x="345" y="176" font-size="14" font-weight="600">Pi build, EL0</text><text x="345" y="194" font-size="12" fill="#75726e">the same mirage.c</text>
-    <text x="555" y="176" font-size="14" font-weight="600">Web, wasm32</text><text x="555" y="194" font-size="12" fill="#75726e">mirage.jaybulb.com</text>
+    <text x="555" y="176" font-size="14" font-weight="600">Web, wasm32</text><text x="555" y="194" font-size="12" fill="#75726e">dowser.jaybulb.com</text>
     <text x="755" y="176" font-size="14" font-weight="600">Mac host</text><text x="755" y="194" font-size="12" fill="#75726e">the check's harness</text>
     <text x="245" y="296" font-size="14" font-weight="600">Joshua Tree checks</text><text x="245" y="314" font-size="12" fill="#75726e">replay the route, states must match</text>
     <text x="635" y="296" font-size="14" font-weight="600">Duke</text><text x="635" y="314" font-size="12" fill="#75726e">reads state lines, presses keys, wins</text>

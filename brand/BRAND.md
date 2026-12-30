@@ -1,12 +1,12 @@
-# Mirage brand
+# Dowser brand
 
-**Name.** Mirage. One word, always capitalised. The town is Dry Creek, the hero is Wren, the villain is the Dust King.
+**Name.** Dowser. One word, always capitalised. The town is Dry Creek, the hero is Wren, the villain is the Dust King.
 
 **Line.** The spring is real. Go and get it.
 
 **Mark.** Wren, close up, filling the tile: hat brim off both edges, terracotta scarf, eyes down on the drop of water her forked stick has found (`icon.svg`). Shaded, with soft shadows. No text. `brand/icon-1024.png` is the square, opaque copy for the store.
 
-**Wordmark.** MIRAGE in the game's own 5 by 7 pixel letters, ink with a terracotta drop shadow one half-pixel down and right. It is drawn by the game (`wordmark` in `user/mirage.c`), not set in a font.
+**Wordmark.** DOWSER in the game's own 5 by 7 pixel letters, ink with a terracotta drop shadow one half-pixel down and right. It is drawn by the game (`wordmark` in `user/mirage.c`), not set in a font.
 
 **Colour.** From `tokens.css`:
 

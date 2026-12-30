@@ -1,4 +1,4 @@
-# Mirage played through: one tick a line, the keys pressed (or -), the steps run, then xN for N such ticks in a row.
+# Dowser played through: one tick a line, the keys pressed (or -), the steps run, then xN for N such ticks in a row.
 # Written by Surf (games/mirage/arroyo.py host --route); tools/checks/mirage-core-check.py and ring3-mirage-check.py replay it.
 - 5
 sp 5 x3

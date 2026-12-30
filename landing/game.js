@@ -9,7 +9,7 @@ const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduce
   const W = tile * (small ? 18 : 20), H = 34 + tile * (small ? 16 : 11);
   canvas.width = W; canvas.height = H;
   let mem, live = false, on = true, state = "", begun = 0;
-  const { instance } = await WebAssembly.instantiateStreaming(fetch("mirage.wasm"), {
+  const { instance } = await WebAssembly.instantiateStreaming(fetch("dowser.wasm"), {
     jt: { syscall: (n, a, b, c) => { if (n !== 4) return -1; if (live) heard(dec.decode(new Uint8Array(mem.buffer, b, c)).trim()); return c; } }
   });
   const g = instance.exports; mem = g.memory;
@@ -93,7 +93,7 @@ const $ = id => document.getElementById(id), still = matchMedia("(prefers-reduce
       live = true; box.classList.add("live"); state = "";
       try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch {}
       g.mirage_start(W, H); if (!run.length) g.mirage_key(1, vt); begun = vt; blit();
-      if (matchMedia("(pointer: coarse)").matches) $("say").textContent = "Talk turns the page.";
+      if (matchMedia("(pointer: coarse)").matches) $("say").textContent = "Down talks and turns the page.";
     }
     box.focus({ preventScroll: true });
   };

@@ -1,11 +1,12 @@
-# Mirage Roadmap
+# Dowser Roadmap
 
 ## Next
-- [ ] New name. Lead pick: Dowser (someone who finds water with a stick, which is the whole story). Plain "Dowser" is taken on the App Store by a utility, so the store name needs a second word. The title card letters are drawn in `user/mirage.c`.
-- [ ] Get the source off one disk: it is only on joshuatree's local `arroyo` branch.
-- [ ] The ad (`landing/ad.mp4`) still ends on the old icon. It is off the page until it is recut with the new name.
+- [ ] App Store name: plain "Dowser" is taken by a utility, so the store needs a second word. No store record exists yet.
+- [ ] Get the source off one disk: it is only on joshuatree's local `arroyo` branch, and that repo's pre-push check refuses it until it is brought up to main.
+- [ ] The ad (`landing/ad.mp4`) still ends on the old name and icon. It is off the page and the README until it is recut.
 
 ## Done 2026-12-30, 1.1.0
+- [x] Renamed from Mirage to Dowser, on the title card too.
 - [x] New icon, new landing, sound, a finish time, and the game plays itself until you take over.
 
 ## Ingested 2026-11-13

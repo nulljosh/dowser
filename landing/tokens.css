@@ -1,4 +1,4 @@
-/* Mirage design tokens. Joshua Tree's paper, ink and terracotta, plus the game's own desert sky and sand.
+/* Dowser design tokens. Joshua Tree's paper, ink and terracotta, plus the game's own desert sky and sand.
    Flat colours only, an 8 point grid, one set of radii, the system font. */
 :root {
   --paper: #faf8f4;

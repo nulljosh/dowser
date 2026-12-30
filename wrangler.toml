@@ -5,7 +5,7 @@ compatibility_date = "2025-01-01"
 directory = "landing"
 
 [[routes]]
-pattern = "mirage.jaybulb.com"
+pattern = "dowser.jaybulb.com"
 custom_domain = true
 
 [observability]

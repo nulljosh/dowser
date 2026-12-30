@@ -1,12 +1,12 @@
 # Architecture
 
-Mirage is a small desert platformer written in C as an app for Joshua Tree, an operating system built from scratch. This repo holds the parts that run it outside that system: the web page with the game compiled to WebAssembly, and a thin SwiftUI app for iPhone, iPad and Mac. The game's C source is not copied here; both builds take it from a Joshua Tree checkout next to this one.
+Dowser is a small desert platformer written in C as an app for Joshua Tree, an operating system built from scratch. This repo holds the parts that run it outside that system: the web page with the game compiled to WebAssembly, and a thin SwiftUI app for iPhone, iPad and Mac. The game's C source is not copied here; both builds take it from a Joshua Tree checkout next to this one.
 
 ## How it runs
 
 The game presents itself to a host through a few calls: start (hands back a pixel buffer), key press, clock tick, resize, and a flag for touch screens. It draws into that buffer and the host puts it on screen. The clock runs at 100 ticks a second.
 
-Web: `landing/game.js` loads `landing/mirage.wasm`, calls those functions, converts the pixel buffer and draws it on a canvas. The only thing the module asks of the page is a system call import, which the page stubs out. Keyboard input repeats like a held key, and touch screens get an on-screen pad.
+Web: `landing/game.js` loads `landing/dowser.wasm`, calls those functions, converts the pixel buffer and draws it on a canvas. The only thing the module asks of the page is a system call import, which the page stubs out. Keyboard input repeats like a held key, and touch screens get an on-screen pad.
 
 iPhone, iPad and Mac: `app/App/Game.swift` calls the same C functions through a bridging header and turns the buffer into an image. `GameView.swift` shows it, takes keyboard input, and on iOS draws a D-pad and two buttons over the game in portrait or landscape.
 
@@ -17,21 +17,21 @@ iPhone, iPad and Mac: `app/App/Game.swift` calls the same C functions through a 
 | `landing/index.html` | Page and story |
 | `landing/game.js` | Game loop, input, sound and finish time for the browser |
 | `landing/dig.js` | The find-the-water toy at the bottom |
-| `landing/mirage.wasm` | The compiled game, checked in so a deploy needs no other checkout |
+| `landing/dowser.wasm` | The compiled game, checked in so a deploy needs no other checkout |
 | `landing/route.txt` | Duke's winning run; the page plays it until someone takes over |
 | `landing/rooms/` | One picture a room, taken from the game |
 | `landing/privacy.html` | Privacy page |
 | `landing/tokens.css` | Colours and spacing, copied from `brand/` by the build |
 | `landing/ad.mp4` | Short trailer, off the page until it is recut with the new icon |
-| `app/App/MirageApp.swift` | App entry |
+| `app/App/DowserApp.swift` | App entry |
 | `app/App/Game.swift` | Bridge to the C game: start, tick, keys, frame to image |
 | `app/App/GameView.swift` | Screen, keyboard handling and touch controls |
-| `app/App/Mirage-Bridging-Header.h` | The C functions Swift calls |
+| `app/App/Dowser-Bridging-Header.h` | The C functions Swift calls |
 | `app/project.yml` | XcodeGen project; lists the two C files it pulls from Joshua Tree |
-| `app/Mirage.icon` | App icon |
+| `app/Dowser.icon` | App icon |
 | `build.sh` | Compiles the game to WebAssembly and copies the tokens and icon |
 | `deploy.sh` | Builds, then deploys the page |
-| `wrangler.toml` | Serves `landing/` at `mirage.jaybulb.com` |
+| `wrangler.toml` | Serves `landing/` at `dowser.jaybulb.com` |
 
 ## The game
 
@@ -43,7 +43,7 @@ The game keeps its state in memory. Neither the web page nor the app writes a sa
 
 ## Build and deploy
 
-`./build.sh` uses Homebrew's LLVM clang with the `wasm32` target, warnings treated as errors, to build the game and Joshua Tree's text drawing into `landing/mirage.wasm`. Set `JT` if the checkout is somewhere else.
+`./build.sh` uses Homebrew's LLVM clang with the `wasm32` target, warnings treated as errors, to build the game and Joshua Tree's text drawing into `landing/dowser.wasm`. Set `JT` if the checkout is somewhere else.
 
 For the native app, run XcodeGen on `app/project.yml` (the generated project is also checked in) and build with Xcode. It targets iOS 17 and macOS 14.
 

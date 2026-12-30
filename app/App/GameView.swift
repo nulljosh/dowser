@@ -76,7 +76,7 @@ struct GameView: View {
             game.press(code)
             return .handled
         }
-        .accessibilityLabel("Mirage")
+        .accessibilityLabel("Dowser")
         .accessibilityHint("A and D walk, W jumps, space swings, S talks")
     }
 
@@ -110,8 +110,8 @@ extension View {
     }
 }
 
-/// Touch controls the way a handheld has them: a D-pad on the left (Down talks and turns the page), A to jump and B to
-/// swing on the right. A held direction repeats like a held key.
+/// Touch controls the way a handheld has them: a D-pad on the left (Down talks and turns the page), Jump and
+/// Swing on the right. A held direction repeats like a held key.
 struct Pad: View {
     @ObservedObject var game: Game
 
@@ -121,8 +121,8 @@ struct Pad: View {
                 DPad(game: game)
                 Spacer(minLength: 16)
                 HStack(alignment: .bottom, spacing: 16) {
-                    RoundButton(label: "B", code: 32, game: game).offset(y: 18)
-                    RoundButton(label: "A", code: Key.letter("w"), game: game, accent: true).offset(y: -18)
+                    RoundButton(label: "Swing", code: 32, game: game).offset(y: 18)
+                    RoundButton(label: "Jump", code: Key.letter("w"), game: game, accent: true).offset(y: -18)
                 }
             }
         }
@@ -183,7 +183,7 @@ private struct RoundButton: View {
     @State private var down = false
     var body: some View {
         Text(label)
-            .font(.system(size: 22, weight: .heavy, design: .rounded))
+            .font(.system(size: 15, weight: .bold, design: .rounded))
             .foregroundStyle(.white)
             .frame(width: 68, height: 68)
             .contentShape(Circle())
@@ -192,7 +192,7 @@ private struct RoundButton: View {
             .gesture(DragGesture(minimumDistance: 0)
                 .onChanged { _ in if !down { down = true; game.press(code) } }
                 .onEnded { _ in down = false })
-            .accessibilityLabel(label == "A" ? "A, jump" : "B, swing")
+            .accessibilityLabel(label)
             .accessibilityAddTraits(.isButton)
     }
 }

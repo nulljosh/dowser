@@ -1,4 +1,4 @@
-name: Mirage
+name: Dowser
 options:
   bundleIdPrefix: com.nulljosh
   deploymentTarget:
@@ -10,7 +10,7 @@ settings:
     MARKETING_VERSION: "1.1.0"
     CURRENT_PROJECT_VERSION: "202610260400"
 targets:
-  Mirage:
+  Dowser:
     type: application
     supportedDestinations: [iOS, macOS]
     sources:
@@ -19,12 +19,12 @@ targets:
       - path: ../../joshuatree/user/mirage.c
       - path: ../../joshuatree/user/libjt/text.c
       # Icon Composer bundle; Xcode builds every icon size from it
-      - path: Mirage.icon
+      - path: Dowser.icon
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.mirage
         GENERATE_INFOPLIST_FILE: YES
-        INFOPLIST_KEY_CFBundleDisplayName: Mirage
+        INFOPLIST_KEY_CFBundleDisplayName: Dowser
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
         INFOPLIST_KEY_UISupportedInterfaceOrientations: "UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight UIInterfaceOrientationPortrait"
         INFOPLIST_KEY_UIRequiresFullScreen: YES
@@ -32,15 +32,15 @@ targets:
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.adventure-games
         INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
         CODE_SIGN_STYLE: Automatic
-        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Mirage-macOS.entitlements
-        SWIFT_OBJC_BRIDGING_HEADER: App/Mirage-Bridging-Header.h
+        "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Dowser-macOS.entitlements
+        SWIFT_OBJC_BRIDGING_HEADER: App/Dowser-Bridging-Header.h
         HEADER_SEARCH_PATHS: $(SRCROOT)/../../joshuatree/user
         GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) MIRAGE_EMBED=1"
         OTHER_CFLAGS: "-Wno-unused-function"
         TARGETED_DEVICE_FAMILY: "1,2"
-        ASSETCATALOG_COMPILER_APPICON_NAME: Mirage
+        ASSETCATALOG_COMPILER_APPICON_NAME: Dowser
         DEVELOPMENT_TEAM: QMM486NPYC
 schemes:
-  Mirage:
-    build: {targets: {Mirage: all}}
+  Dowser:
+    build: {targets: {Dowser: all}}
     shared: true

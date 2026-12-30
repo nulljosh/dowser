@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct MirageApp: App {
+struct DowserApp: App {
     var body: some Scene {
         WindowGroup {
             GameView()

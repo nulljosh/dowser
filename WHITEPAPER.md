@@ -1,8 +1,8 @@
-# Mirage Technical Whitepaper
+# Dowser Technical Whitepaper
 
-**v1.0** | October 2026
+**v1.1** | December 2026
 
-Mirage is a five-room desert platformer written as a native app for Joshua Tree, a from-scratch operating system for PCs and the Raspberry Pi. The world, the rules and the story are one C header with no system calls, so the same code runs at ring 3 on the PC build, at EL0 on the Pi, on a Mac for testing, and in the browser as WebAssembly. An autopilot, Duke, plays it to the end, and every Joshua Tree build replays that run.
+Dowser is a five-room desert platformer written as a native app for Joshua Tree, a from-scratch operating system for PCs and the Raspberry Pi. The world, the rules and the story are one C header with no system calls, so the same code can run at ring 3 on the PC build, at EL0 on the Pi, on a Mac for testing, and in the browser as WebAssembly. An autopilot, Duke, plays it to the end, and a check replays that run. The Joshua Tree build is on a branch and has not been released. The game was called Mirage until December 2026, and its files still are.
 
 ## The world
 
@@ -24,6 +24,6 @@ Duke's winning run becomes Joshua Tree's `mirage-route.txt`. The host check play
 
 ## The web build
 
-`build.sh` compiles the same two files and Joshua Tree's text renderer with clang for wasm32. Joshua Tree's syscall header gained a third branch, so the game's one call out (writing its state line) becomes a page import. The game exports start, key and tick functions. The page owns the loop at 100 ticks a second and copies the 960 by 540 picture to a canvas. The module is 61 KB.
+`build.sh` compiles the same two files and Joshua Tree's text renderer with clang for wasm32. Joshua Tree's syscall header gained a third branch, so the game's one call out (writing its state line) becomes a page import. The game exports start, key and tick functions. The page owns the loop at 100 ticks a second and copies the picture, 960 by 562 on a computer and smaller on a phone, to a canvas. Until someone presses Play the page feeds it Duke's run. The game's one call out also tells the page what just happened, and that is where the sound and the finish time come from. The module is 63 KB.
 
 MIT License. Copyright 2026 Joshua Trommel.
