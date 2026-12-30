@@ -80,7 +80,7 @@ static void layout(void) {
     if (H > W) T = (H + AR_H - 1) / AR_H;   /* a tall window (a phone held upright): the whole room's height, as wide as fits */
     if (T < 8) T = 8;
     if (T > 64) T = 64;
-    vw = W * AR_T / T; vh = H * AR_T / T;                  /* the view in room pixels */
+    vw = (W * AR_T + T - 1) / T; vh = H * AR_T / T;        /* the view in room pixels; rounded up, or a black line shows at the edge */
     if (vw > AR_W * AR_T) vw = AR_W * AR_T;
     if (vh > AR_H * AR_T) vh = AR_H * AR_T;
     ox = (W - vw * T / AR_T) / 2; oy = HUD + (H - vh * T / AR_T) / 2;
