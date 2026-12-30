@@ -15,9 +15,9 @@ targets:
     supportedDestinations: [iOS, macOS]
     sources:
       - path: App
-      # the game itself lives in joshuatree; these are its files, not copies
-      - path: ../../joshuatree/user/mirage.c
-      - path: ../../joshuatree/user/libjt/text.c
+      # the game itself, the same files the web build uses
+      - path: ../game/user/mirage.c
+      - path: ../game/user/libjt/text.c
       # Icon Composer bundle; Xcode builds every icon size from it
       - path: Dowser.icon
     settings:
@@ -34,7 +34,7 @@ targets:
         CODE_SIGN_STYLE: Automatic
         "CODE_SIGN_ENTITLEMENTS[sdk=macosx*]": Dowser-macOS.entitlements
         SWIFT_OBJC_BRIDGING_HEADER: App/Dowser-Bridging-Header.h
-        HEADER_SEARCH_PATHS: $(SRCROOT)/../../joshuatree/user
+        HEADER_SEARCH_PATHS: $(SRCROOT)/../game/user
         GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) MIRAGE_EMBED=1"
         OTHER_CFLAGS: "-Wno-unused-function"
         TARGETED_DEVICE_FAMILY: "1,2"

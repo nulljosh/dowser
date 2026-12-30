@@ -1,7 +1,7 @@
 import SwiftUI
 import CoreGraphics
 
-/// The game: joshuatree's user/mirage.c running here unchanged. It draws a picture the shape of the view it fills
+/// The game: game/user/mirage.c running here unchanged. It draws a picture the shape of the view it fills
 /// (960 by 540 to start); this class turns it into a CGImage whenever the game says a new frame is ready.
 @MainActor
 final class Game: ObservableObject {
@@ -53,7 +53,7 @@ final class Game: ObservableObject {
     }
 }
 
-/// Key codes from joshuatree's user/jtsys.h.
+/// Key codes from game/user/jtsys.h.
 enum Key {
     static let up: Int32 = 256, down: Int32 = 257, enter: Int32 = 258, left: Int32 = 261, right: Int32 = 262
     static func letter(_ c: Character) -> Int32 { Int32(c.asciiValue ?? 0) }

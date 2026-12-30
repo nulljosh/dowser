@@ -1,6 +1,6 @@
 # Architecture
 
-Dowser is a small desert platformer written in C as an app for Joshua Tree, an operating system built from scratch. This repo holds the parts that run it outside that system: the web page with the game compiled to WebAssembly, and a thin SwiftUI app for iPhone, iPad and Mac. The game's C source is not copied here; both builds take it from a Joshua Tree checkout next to this one.
+Dowser is a small desert platformer written in C as an app for Joshua Tree, an operating system built from scratch. This repo holds the game itself in `game/`, the web page with it compiled to WebAssembly, and a thin SwiftUI app for iPhone, iPad and Mac. Both builds compile the same C.
 
 ## How it runs
 
@@ -14,6 +14,7 @@ iPhone, iPad and Mac: `app/App/Game.swift` calls the same C functions through a 
 
 | File | What it does |
 |---|---|
+| `game/` | The C: world, drawing, sprites, and the check that plays it to the end |
 | `landing/index.html` | Page and story |
 | `landing/game.js` | Game loop, input, sound and finish time for the browser |
 | `landing/dig.js` | The find-the-water toy at the bottom |
@@ -27,7 +28,7 @@ iPhone, iPad and Mac: `app/App/Game.swift` calls the same C functions through a 
 | `app/App/Game.swift` | Bridge to the C game: start, tick, keys, frame to image |
 | `app/App/GameView.swift` | Screen, keyboard handling and touch controls |
 | `app/App/Dowser-Bridging-Header.h` | The C functions Swift calls |
-| `app/project.yml` | XcodeGen project; lists the two C files it pulls from Joshua Tree |
+| `app/project.yml` | XcodeGen project; lists the two C files it pulls from `game/` |
 | `app/Dowser.icon` | App icon |
 | `build.sh` | Compiles the game to WebAssembly and copies the tokens and icon |
 | `deploy.sh` | Builds, then deploys the page |
@@ -43,7 +44,7 @@ The game keeps its state in memory. Neither the web page nor the app writes a sa
 
 ## Build and deploy
 
-`./build.sh` uses Homebrew's LLVM clang with the `wasm32` target, warnings treated as errors, to build the game and Joshua Tree's text drawing into `landing/dowser.wasm`. Set `JT` if the checkout is somewhere else.
+`./build.sh` uses Homebrew's LLVM clang with the `wasm32` target, warnings treated as errors, to build the game and Joshua Tree's text drawing into `landing/dowser.wasm`.
 
 For the native app, run XcodeGen on `app/project.yml` (the generated project is also checked in) and build with Xcode. It targets iOS 17 and macOS 14.
 

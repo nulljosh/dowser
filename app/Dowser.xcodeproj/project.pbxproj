@@ -55,7 +55,7 @@
 				54BDC79714E6AA5D67A21715 /* mirage.c */,
 			);
 			name = user;
-			path = ../../joshuatree/user;
+			path = ../game/user;
 			sourceTree = "<group>";
 		};
 		C49578A85EE0AF26D0AED60D /* libjt */ = {
@@ -64,7 +64,7 @@
 				3EEF89075BDCF1C064F56CCE /* text.c */,
 			);
 			name = libjt;
-			path = ../../joshuatree/user/libjt;
+			path = ../game/user/libjt;
 			sourceTree = "<group>";
 		};
 		F42CC08AB7FAE522B6DD9705 /* Products */ = {
@@ -167,7 +167,7 @@
 				DEVELOPMENT_TEAM = QMM486NPYC;
 				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) MIRAGE_EMBED=1";
 				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/../../joshuatree/user";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../game/user";
 				INFOPLIST_KEY_CFBundleDisplayName = Dowser;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.adventure-games";
@@ -326,7 +326,7 @@
 				DEVELOPMENT_TEAM = QMM486NPYC;
 				GCC_PREPROCESSOR_DEFINITIONS = "$(inherited) MIRAGE_EMBED=1";
 				GENERATE_INFOPLIST_FILE = YES;
-				HEADER_SEARCH_PATHS = "$(SRCROOT)/../../joshuatree/user";
+				HEADER_SEARCH_PATHS = "$(SRCROOT)/../game/user";
 				INFOPLIST_KEY_CFBundleDisplayName = Dowser;
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.adventure-games";

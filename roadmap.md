@@ -2,7 +2,6 @@
 
 ## Next
 - [ ] App Store name: plain "Dowser" is taken by a utility, so the store needs a second word. No store record exists yet.
-- [ ] Get the source off one disk: it is only on joshuatree's local `arroyo` branch, and that repo's pre-push check refuses it until it is brought up to main.
 - [ ] The ad (`landing/ad.mp4`) still ends on the old name and icon. It is off the page and the README until it is recut.
 
 ## Done 2026-12-30, 1.1.0

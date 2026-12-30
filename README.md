@@ -27,7 +27,7 @@ The spring on the mesa has gone quiet and the town of Dry Creek is out of water.
 
 ## Where the code lives
 
-The C lives in a Joshua Tree checkout, on the `arroyo` branch: `user/mirage_core.h` is the world and the story, `user/mirage.c` draws it (the files kept the old name). That branch is not on GitHub yet. This repo holds the landing, the built game and the native app. `JT=<that checkout> ./build.sh` compiles those files for the browser, and `npx wrangler deploy` ships the page.
+The game is in [`game/`](game): [`mirage_core.h`](game/user/mirage_core.h) is the world and the story, [`mirage.c`](game/user/mirage.c) draws it (the files kept the old name). `./build.sh` compiles it for the browser, and `./deploy.sh` ships the page. `python3 game/tools/checks/mirage-core-check.py` plays it start to finish.
 
 ## Play
 

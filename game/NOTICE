@@ -1,0 +1,3 @@
+The game itself (user/mirage*.c, user/mirage*.h, tools/) is MIT, like the rest of this repo.
+user/jtsys.h, user/libjt/ and lib/ come from Joshua Tree (github.com/nulljosh/joshuatree), Apache 2.0, see LICENSE-APACHE.
+user/libjt/aafont.h is drawn from DejaVu Sans (public domain changes on Bitstream Vera, Copyright 2003 Bitstream, Inc.).

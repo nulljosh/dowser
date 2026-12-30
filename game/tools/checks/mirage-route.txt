@@ -1,0 +1,175 @@
+# Mirage played through: one tick a line, the keys pressed (or -), the steps run, then xN for N such ticks in a row.
+# Written by Surf (games/mirage/arroyo.py host --route); tools/checks/mirage-core-check.py and ring3-mirage-check.py replay it.
+- 5
+sp 5 x3
+d 5 x16
+s 5
+sp 5 x5
+s 5 x2
+d 5 x83
+d w 5
+d 5 x8
+s 5 x4
+d w 5
+d 5 x14
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x9
+d 5 x3
+s 5 x21
+d w 5
+d 5 x14
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x2
+d 5
+s sp 5 x11
+d 5 x20
+d w 5
+d 5 x12
+d w 5
+d 5 x13
+d w 5
+d 5 x24
+s 5 x2
+w d 5
+d 5 x5
+s 5
+a 5
+a w 5
+a 5
+d 5
+a 5
+d 5
+a 5
+d 5
+a 5
+d 5
+s 5 x2
+w a 5
+a 5 x4
+s 5 x2
+d w 5
+d 5
+a 5
+d 5
+a 5
+d 5
+a 5
+d 5
+a 5
+s 5 x2
+w d 5
+d 5 x4
+s 5 x2
+a w 5
+a 5
+d 5
+a 5
+d 5
+a 5
+d 5
+a 5
+d 5
+s 5 x2
+w a 5
+a 5 x4
+s 5 x2
+a 5 x9
+s 5
+w a 5
+a 5 x5
+s 5
+a 5 x13
+s sp 5
+a 5 x24
+s 5
+d 5 x73
+s 5
+d 5 x12
+s sp 5 x9
+d 5 x25
+d w 5
+d 5 x6
+d w 5
+d 5 x22
+d w 5
+d 5 x14
+s sp 5 x9
+d 5 x9
+sp 5 x3
+d 5 x41
+d s sp 5 x4
+d 5 x2
+d s sp 5
+d 5 x2
+d s sp 5 x4
+d 5
+d s sp 5
+d 5 x2
+d s sp 5
+d 5
+d s sp 5 x3
+d 5
+d s sp 5
+d 5 x2
+d s sp 5
+d 5 x2
+d s sp 5 x3
+d 5
+d s sp 5
+d 5 x2
+d s sp 5
+d 5
+d s sp 5 x2
+d 5
+d s sp 5
+d 5 x2
+d s sp 5
+d 5 x2
+d s sp 5 x4
+d 5
+d s sp 5
+d 5 x2
+d s sp 5
+d 5
+d s sp 5 x2
+d 5
+d s sp 5
+d 5 x2
+d s sp 5
+d 5 x2
+d s sp 5 x2
+sp 5 x3
