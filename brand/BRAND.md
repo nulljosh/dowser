@@ -4,7 +4,7 @@
 
 **Line.** The spring is real. Go and get it.
 
-**Mark.** A cream sun over a far mesa, with two wavering lines of heat shimmer under it, on a terracotta tile (`icon.svg`). Flat, no figure, no text. Joshua Tree's own icon pipeline draws the dock tile from the same shapes (`tools/gen/restyle_icons.py`, the "mirage" entry).
+**Mark.** Wren, close up, filling the tile: hat brim off both edges, terracotta scarf, eyes down on the drop of water her forked stick has found (`icon.svg`). Shaded, with soft shadows. No text. `brand/icon-1024.png` is the square, opaque copy for the store.
 
 **Wordmark.** MIRAGE in the game's own 5 by 7 pixel letters, ink with a terracotta drop shadow one half-pixel down and right. It is drawn by the game (`wordmark` in `user/mirage.c`), not set in a font.
 
