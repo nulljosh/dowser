@@ -39,6 +39,11 @@ static const unsigned DEEP[AR_ROOMS] = {0x00B8904E, 0x00722A1E, 0x0033384A, 0x00
 static struct jt_window_info win JT_DATA = {0, 0, 0, 0};
 static int T JT_DATA = 16, ox JT_DATA = 0, oy JT_DATA = 0, vw JT_DATA = 0, vh JT_DATA = 0, camx JT_DATA = 0, camy JT_DATA = 0, par JT_DATA = 0;
 static int stepping JT_DATA = 0, dirty JT_DATA = 1, title JT_DATA = 1, touch JT_DATA = 0;   /* touch: no keyboard hints */
+#ifdef MIRAGE_EMBED
+static int wrist = 0;   /* the Apple Watch: a closer view, and words that fit a narrow screen */
+#else
+#define wrist 0
+#endif
 
 __attribute__((unused)) static int utoa10(unsigned v, char *buf) {   /* unused in the web build */
     char tmp[12]; int tn = 0, n = 0;
@@ -80,6 +85,7 @@ static void layout(void) {
     if (H > W) T = (H + AR_H - 1) / AR_H;   /* a tall window (a phone held upright): the whole room's height, as wide as fits */
     if (T < 8) T = 8;
     if (T > 64) T = 64;
+    if (wrist) T = 16;
     vw = (W * AR_T + T - 1) / T; vh = H * AR_T / T;        /* the view in room pixels; rounded up, or a black line shows at the edge */
     if (vw > AR_W * AR_T) vw = AR_W * AR_T;
     if (vh > AR_H * AR_T) vh = AR_H * AR_T;
@@ -287,13 +293,13 @@ static void hud(void) {
     int W = (int)win.width;
     rect(0, 0, W, HUD, CREAM);
     rect(0, HUD - 1, W, 1, 0x00D9D3CA);
-    int x = jt_text_draw(&win, JT_FACE_BOLD, 14, 9, INK, AR_ROOM_NAME[ar.room]) + 16;
+    int x = jt_text_draw(&win, JT_FACE_BOLD, wrist ? 8 : 14, 9, INK, AR_ROOM_NAME[ar.room]) + (wrist ? 8 : 16);
     for (int i = 0; i < AR_HP; i++)
         for (int j = 0; j < 6; j++)
             for (int k = 0; k < 7; k++)
                 if (HEART[j][k] == 'r') rect(x + i * 18 + k * 2, 11 + j * 2, 2, 2, i < ar.hp ? CLAY : 0x00D9D3CA);
-    x += AR_HP * 18 + 10;
-    if (ar.staff) x = jt_text_draw(&win, JT_FACE_BODY, x, 9, INK, "Staff") + 12;
+    x += AR_HP * 18 + (wrist ? 4 : 10);
+    if (ar.staff && !wrist) x = jt_text_draw(&win, JT_FACE_BODY, x, 9, INK, "Staff") + 12;
     if (ar.key) x = jt_text_draw(&win, JT_FACE_BODY, x, 9, 0x00A87A10, "Key") + 12;
     const char *keys = stepping ? "Step mode: n steps, . resumes" : touch ? "" : "a d walk   w jump   space swing   s talk";
     int kw = jt_text_width(JT_FACE_BODY, keys);
@@ -311,10 +317,10 @@ static void card(const char *line, const char *foot) {
         name[n] = 0; nw = jt_text_width(JT_FACE_BOLD, name) + 8; line += n + 2;
     } else name[0] = 0;
     /* the line in up to three rows that fit the card, broken at spaces; the speaker's name sits in front of the first */
-    char rows[3][96]; int nr = 0;
+    char rows[6][96]; int nr = 0, pad = wrist ? 8 : 16;
     const char *p = line;
-    while (*p && nr < 3) {
-        int room = w - 32 - (nr == 0 ? nw : 0), best = 0, k = 0;
+    while (*p && nr < (wrist ? 6 : 3)) {
+        int room = w - 2 * pad - (nr == 0 ? nw : 0), best = 0, k = 0;
         while (p[k] && k < 95) {
             rows[nr][k] = p[k]; rows[nr][k + 1] = 0;
             if ((p[k + 1] == ' ' || !p[k + 1]) && jt_text_width(JT_FACE_BODY, rows[nr]) <= room) best = k + 1;
@@ -329,9 +335,9 @@ static void card(const char *line, const char *foot) {
     int h = lh * (nr + 1) + 26;
     rect(x, y, w, h, DARK);
     rect(x, y + h - 3, w, 3, CLAY);
-    if (name[0]) jt_text_draw(&win, JT_FACE_BOLD, x + 16, y + 12, 0x00F2C14E, name);
-    for (int i = 0; i < nr; i++) jt_text_draw(&win, JT_FACE_BODY, x + 16 + (i == 0 ? nw : 0), y + 12 + i * lh, CREAM, rows[i]);
-    jt_text_draw(&win, JT_FACE_BODY, x + 16, y + 12 + nr * lh, 0x009C958A, foot);
+    if (name[0]) jt_text_draw(&win, JT_FACE_BOLD, x + pad, y + 12, 0x00F2C14E, name);
+    for (int i = 0; i < nr; i++) jt_text_draw(&win, JT_FACE_BODY, x + pad + (i == 0 ? nw : 0), y + 12 + i * lh, CREAM, rows[i]);
+    jt_text_draw(&win, JT_FACE_BODY, x + pad, y + 12 + nr * lh, 0x009C958A, foot);
 }
 
 /* the title's wordmark, a 5 by 7 pixel letter each: D O W S E R (the game was called Mirage until 2026-12-30) */
@@ -354,6 +360,19 @@ static void wordmark(int x, int y, int p) {   /* "DOWSER" with p-pixel blocks an
 
 static void title_card(void) {
     int VW = vw * T / AR_T, VH = vh * T / AR_T;
+#ifdef MIRAGE_EMBED
+    if (wrist) {   /* the name, then how one finger plays it */
+        static const char *const how[] = {"Hold a side to walk", "Flick up to jump", "Tap to talk or swing"};
+        int cw = VW - 12, ch = VH - 24, x = ox + 6, y = oy + 12, lh = jt_text_height(JT_FACE_BODY), p = cw * 3 / 4 / 36;
+        rect(x, y, cw, ch, CREAM);
+        rect(x, y + ch - 4, cw, 4, CLAY);
+        wordmark(x + (cw - 36 * p) / 2, y + 14, p);
+        int ty = y + 14 + 7 * p + 14;
+        for (int i = 0; i < 3; i++) jt_text_draw(&win, JT_FACE_BODY, x + (cw - jt_text_width(JT_FACE_BODY, how[i])) / 2, ty + i * lh, HINT, how[i]);
+        jt_text_draw(&win, JT_FACE_BOLD, x + (cw - jt_text_width(JT_FACE_BOLD, "Tap to start")) / 2, y + ch - lh - 12, CLAY, "Tap to start");
+        return;
+    }
+#endif
     int cw = VW * 2 / 3, ch = VH / 2, x = ox + (VW - cw) / 2, y = oy + VH / 6;
     rect(x, y, cw, ch, CREAM);
     rect(x, y + ch - 4, cw, 4, CLAY);
@@ -376,8 +395,8 @@ static void draw(void) {
     wren();
     hud();
     if (title) title_card();
-    else if (ar.talk) card(ar.talk[ar.line], ar.talk[ar.line + 1] ? (touch ? "down: next" : "space: next") : touch ? "down: close" : "space: close");
-    else if (ar.beaten) card("Dry Creek has water again, and Wren still carries it, a cup at a time.", touch ? "Thanks for playing. Swing plays again." : "Thanks for playing. Space plays again.");
+    else if (ar.talk) card(ar.talk[ar.line], ar.talk[ar.line + 1] ? (wrist ? "tap: next" : touch ? "down: next" : "space: next") : wrist ? "tap: close" : touch ? "down: close" : "space: close");
+    else if (ar.beaten) card("Dry Creek has water again, and Wren still carries it, a cup at a time.", wrist ? "Tap to play again." : touch ? "Thanks for playing. Swing plays again." : "Thanks for playing. Space plays again.");
     dirty = 0;
 }
 
@@ -438,6 +457,13 @@ MIRAGE_EXPORT("mirage_touch") void mirage_touch(void) { touch = 1; draw(); }   /
 MIRAGE_EXPORT("mirage_key") void mirage_key(int k, unsigned t) { press(k, t); }
 MIRAGE_EXPORT("mirage_release") void mirage_release(void) { ar_release(); }   /* the walk key came up */
 MIRAGE_EXPORT("mirage_tick") int mirage_tick(unsigned t) { return clock(t); }
+#ifdef MIRAGE_EMBED
+void mirage_wrist(void) { wrist = touch = 1; layout(); draw(); }   /* the Watch */
+void mirage_tap(unsigned t) {   /* one finger: talk if someone is there, else swing (or start, or turn the page) */
+    if (!title && !ar.talk && !ar.beaten) { press('s', t); if (ar.talk) return; }
+    press(' ', t);
+}
+#endif
 #else
 __attribute__((section(".text.start"), used))
 void _start(int argc, char **argv) {

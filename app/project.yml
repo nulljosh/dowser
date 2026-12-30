@@ -10,6 +10,35 @@ settings:
     MARKETING_VERSION: "1.1.0"
     CURRENT_PROJECT_VERSION: "202610260400"
 targets:
+  # The watch app, inside the iPhone app.
+  DowserWatch:
+    type: application
+    platform: watchOS
+    deploymentTarget: "10.0"
+    sources:
+      - watchos
+      # the game itself, the same files the phone and the web build use
+      - path: ../game/user/mirage.c
+      - path: ../game/user/libjt/text.c
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.nulljosh.mirage.watchkitapp
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_CFBundleDisplayName: Dowser
+        INFOPLIST_KEY_WKCompanionAppBundleIdentifier: com.nulljosh.mirage
+        INFOPLIST_KEY_WKRunsIndependentlyOfCompanionApp: NO
+        INFOPLIST_KEY_ITSAppUsesNonExemptEncryption: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        DEVELOPMENT_TEAM: QMM486NPYC
+        CODE_SIGN_STYLE: Automatic
+        SKIP_INSTALL: YES
+        OTHER_LDFLAGS: ""
+        PRODUCT_NAME: DowserWatch
+        SWIFT_OBJC_BRIDGING_HEADER: watchos/Watch-Bridging-Header.h
+        HEADER_SEARCH_PATHS: $(SRCROOT)/../game/user
+        GCC_PREPROCESSOR_DEFINITIONS: "$(inherited) MIRAGE_EMBED=1"
+        OTHER_CFLAGS: "-Wno-unused-function"
   Dowser:
     type: application
     supportedDestinations: [iOS, macOS]
@@ -40,6 +69,9 @@ targets:
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: Dowser
         DEVELOPMENT_TEAM: QMM486NPYC
+    dependencies:
+      - target: DowserWatch
+        destinationFilters: [iOS]
 schemes:
   Dowser:
     build: {targets: {Dowser: all}}
